@@ -21,23 +21,7 @@
     "github": "https://github.com/marc4data/world-cup-2026",
     "demo": "https://marc4data.github.io/world-cup-2026/reports/knockout_dashboard.html",
     "status": "Public"
-  },  
-  {
-    "title": "NYC TLC Yellow Taxi — Analytics Engineering + ML Portfolio",
-    "description": "A full-stack analytics project on NYC Taxi & Limousine Commission Yellow Taxi data: warehouse modeling, exploratory analysis, hourly-demand forecasting, and LLM-generated stakeholder briefings. Two years (2024–2025), ~80M trips, ~265 zones.",
-    "tags": ["dbt", "Snowflake", "Python", "EDA toolkit", "Claude Code", "Claude API", "Demand prediction", "GCP", "LLM integration", "Jupyter", "Data Viz"],
-    "github": "https://github.com/marc4data/portfolio-nyc-taxi",
-    "demo": "https://marc4data.github.io/portfolio-nyc-taxi/",
-    "status": "Public"
-  },  
-  {
-    "title": "Portfolio E-Commerce Analytics",
-    "description": "End-to-end analytics pipeline built on the TheLook e-commerce dataset. Combines dbt for transformation, BigQuery for warehousing, and the Claude API for automated insight generation — producing plain-English analysis of sales trends, customer behavior, and product performance without manual intervention.",
-    "tags": ["dbt", "BigQuery", "Python", "Claude API", "Codex", "GCP", "Tableau", "Jupyter", "EDA", "Data Viz"],
-    "github": "https://github.com/marc4data/portfolio-ecomm",
-    "demo": null,
-    "status": "Public"
-  },
+  }, 
   {
     "title": "Database Profiling Utility (dbprofile)",
     "description": "Command-line profiler that runs nine data-quality checks against Snowflake, BigQuery, or DuckDB and produces a self-contained HTML report, a 0–100 quality score per table, an Excel workbook, and runnable Jupyter EDA notebooks pre-wired to the source. Makes data-quality assessment a one-command, reproducible step in any analytics project.",
@@ -52,6 +36,22 @@
     "tags": ["Python", "Jupyter", "CLI", "Reporting", "Analytics Engineering"],
     "github": "https://github.com/marc4data/nb2report-analytics",
     "demo": "https://marc4data.github.io/nb2report-analytics/",
+    "status": "Public"
+  }, 
+  {
+    "title": "NYC TLC Yellow Taxi — Analytics Engineering + ML Portfolio",
+    "description": "A full-stack analytics project on NYC Taxi & Limousine Commission Yellow Taxi data: warehouse modeling, exploratory analysis, hourly-demand forecasting, and LLM-generated stakeholder briefings. Two years (2024–2025), ~80M trips, ~265 zones.",
+    "tags": ["dbt", "Snowflake", "Python", "EDA toolkit", "Claude Code", "Claude API", "Demand prediction", "GCP", "LLM integration", "Jupyter", "Data Viz"],
+    "github": "https://github.com/marc4data/portfolio-nyc-taxi",
+    "demo": "https://marc4data.github.io/portfolio-nyc-taxi/",
+    "status": "Public"
+  },  
+  {
+    "title": "Portfolio E-Commerce Analytics",
+    "description": "End-to-end analytics pipeline built on the TheLook e-commerce dataset. Combines dbt for transformation, BigQuery for warehousing, and the Claude API for automated insight generation — producing plain-English analysis of sales trends, customer behavior, and product performance without manual intervention.",
+    "tags": ["dbt", "BigQuery", "Python", "Claude API", "Codex", "GCP", "Tableau", "Jupyter", "EDA", "Data Viz"],
+    "github": "https://github.com/marc4data/portfolio-ecomm",
+    "demo": null,
     "status": "Public"
   },
   {
