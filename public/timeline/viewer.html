@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeline photo viewer</title>
+<style>
+  :root { --navy:#1E2F4D; --teal:#2B7A6F; --slate:#4A5568; --light:#F7F8FA; --white:#FFFFFF; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--light); color: var(--slate);
+    font-family: Inter, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    display: flex; flex-direction: column;
+  }
+  .stage { position: relative; flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 10px 56px 4px; }
+  .stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; background: var(--white); box-shadow: 0 1px 6px rgba(30,47,77,.15); }
+  .nav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: 1px solid #dfe3ea; background: var(--white); color: var(--navy); font-size: 18px; cursor: pointer; line-height: 1; }
+  .nav:hover { background: var(--teal); color: var(--white); border-color: var(--teal); }
+  .nav:disabled { opacity: .35; cursor: default; background: var(--white); color: var(--navy); border-color: #dfe3ea; }
+  #prev { left: 8px; } #next { right: 8px; }
+  .meta { flex: 0 0 auto; padding: 2px 16px 6px; text-align: center; }
+  .eyebrow { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
+  .title { font-size: 15px; font-weight: 600; color: var(--navy); margin-top: 2px; }
+  .blurb { font-size: 12px; color: var(--slate); margin-top: 2px; }
+  .strip { flex: 0 0 auto; display: flex; gap: 6px; overflow-x: auto; padding: 6px 12px 10px; background: var(--white); border-top: 1px solid #e6e9ef; justify-content: safe center; }
+  .strip button { flex: 0 0 auto; width: 64px; height: 48px; padding: 0; border: 2px solid transparent; border-radius: 6px; background: var(--light); cursor: pointer; overflow: hidden; }
+  .strip button img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .strip button.active { border-color: var(--teal); }
+  .count { position: absolute; right: 60px; top: 14px; font-size: 11px; color: var(--slate); background: rgba(255,255,255,.85); padding: 2px 8px; border-radius: 10px; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <button class="nav" id="prev" aria-label="Previous photo">&#8592;</button>
+    <img id="main" alt="">
+    <button class="nav" id="next" aria-label="Next photo">&#8594;</button>
+    <div class="count" id="count"></div>
+  </div>
+  <div class="meta">
+    <div class="eyebrow" id="eyebrow"></div>
+    <div class="title" id="title"></div>
+    <div class="blurb" id="blurb"></div>
+  </div>
+  <div class="strip" id="strip"></div>
+<script>
+(function () {
+  var items = [], idx = 0;
+  var base = 'images/';
+  var main = document.getElementById('main'), strip = document.getElementById('strip');
+  function show(i) {
+    if (!items.length) return;
+    idx = Math.max(0, Math.min(items.length - 1, i));
+    var it = items[idx];
+    main.src = base + it.file;
+    main.alt = it.title || '';
+    document.getElementById('eyebrow').textContent = [it.kind, it.year].filter(Boolean).join(' · ');
+    document.getElementById('title').textContent = it.title || '';
+    document.getElementById('blurb').textContent = it.blurb || '';
+    document.getElementById('count').textContent = (idx + 1) + ' / ' + items.length;
+    document.getElementById('prev').disabled = idx === 0;
+    document.getElementById('next').disabled = idx === items.length - 1;
+    Array.prototype.forEach.call(strip.children, function (b, n) {
+      b.className = n === idx ? 'active' : '';
+      if (n === idx) b.scrollIntoView({ inline: 'center', block: 'nearest' });
+    });
+  }
+  document.getElementById('prev').onclick = function () { show(idx - 1); };
+  document.getElementById('next').onclick = function () { show(idx + 1); };
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+  fetch('collection.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (data) {
+    items = data;
+    items.forEach(function (it, n) {
+      var b = document.createElement('button');
+      b.title = it.title || '';
+      var im = document.createElement('img');
+      im.src = base + it.file; im.alt = '';
+      b.appendChild(im);
+      b.onclick = function () { show(n); };
+      strip.appendChild(b);
+    });
+    var want = new URLSearchParams(location.search).get('img');
+    var start = 0;
+    if (want) items.forEach(function (it, n) { if (it.file === want) start = n; });
+    show(start);
+  });
+})();
+</script>
+</body>
+</html>

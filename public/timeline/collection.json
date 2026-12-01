@@ -1,0 +1,44 @@
+[
+ {
+  "file": "9781118875186.jpg",
+  "kind": "Book",
+  "year": 2008,
+  "title": "Kimball's Data Warehouse Toolkit Classics",
+  "blurb": ""
+ },
+ {
+  "file": "9780970601995.jpg",
+  "kind": "Book",
+  "year": 2009,
+  "title": "Show Me the Numbers (1st ed.)",
+  "blurb": ""
+ },
+ {
+  "file": "9781634622349.jpg",
+  "kind": "Book",
+  "year": 2017,
+  "title": "DAMA-DMBOK (2nd ed.)",
+  "blurb": ""
+ },
+ {
+  "file": "9783319689920.jpg",
+  "kind": "Book",
+  "year": 2018,
+  "title": "Modern Data Strategy",
+  "blurb": ""
+ },
+ {
+  "file": "9781119741749.jpg",
+  "kind": "Book",
+  "year": 2021,
+  "title": "Becoming a Data Head",
+  "blurb": ""
+ },
+ {
+  "file": "9781492080084.jpg",
+  "kind": "Book",
+  "year": 2022,
+  "title": "Tableau Strategies",
+  "blurb": ""
+ }
+]
