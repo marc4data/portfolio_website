@@ -519,9 +519,16 @@
  },
  {
   "file": "img_4391.jpg",
-  "kind": "Photographer",
+  "kind": "Charity",
   "year": 2008,
   "title": "3-Day Breast Cancer Walk",
+  "blurb": ""
+ },
+ {
+  "file": "img_4515_sepia.jpg",
+  "kind": "Photographer",
+  "year": 2008,
+  "title": "Marie, Emma, & Brody",
   "blurb": ""
  },
  {
@@ -533,16 +540,9 @@
  },
  {
   "file": "img_4398.jpg",
-  "kind": "Photographer",
+  "kind": "Charity",
   "year": 2008,
   "title": "3-Day Breast Cancer Walk",
-  "blurb": ""
- },
- {
-  "file": "img_4515_sepia.jpg",
-  "kind": "Photographer",
-  "year": 2008,
-  "title": "Marie, Emma, & Brody",
   "blurb": ""
  },
  {
@@ -561,14 +561,14 @@
  },
  {
   "file": "pb210057.jpg",
-  "kind": "Photographer",
+  "kind": "Charity",
   "year": 2008,
   "title": "3-Day Breast Cancer Walk",
   "blurb": ""
  },
  {
   "file": "pb220071.jpg",
-  "kind": "Photographer",
+  "kind": "Charity",
   "year": 2008,
   "title": "3-Day Breast Cancer Walk",
   "blurb": ""
@@ -623,6 +623,13 @@
   "blurb": ""
  },
  {
+  "file": "img_1296.jpg",
+  "kind": "Charity",
+  "year": 2012,
+  "title": "3-Day Breast Cancer Walk",
+  "blurb": ""
+ },
+ {
   "file": "img_1811.jpg",
   "kind": "Adventure",
   "year": 2012,
@@ -641,6 +648,13 @@
   "kind": "Photographer",
   "year": 2012,
   "title": "Kat and Wayne",
+  "blurb": ""
+ },
+ {
+  "file": "img_1301.jpg",
+  "kind": "Charity",
+  "year": 2012,
+  "title": "3-Day Breast Cancer Walk",
   "blurb": ""
  },
  {
@@ -679,8 +693,8 @@
   "blurb": ""
  },
  {
-  "file": "img_1296.jpg",
-  "kind": "Photographer",
+  "file": "img_4099.jpg",
+  "kind": "Charity",
   "year": 2012,
   "title": "3-Day Breast Cancer Walk",
   "blurb": ""
@@ -693,22 +707,8 @@
   "blurb": ""
  },
  {
-  "file": "img_1301.jpg",
-  "kind": "Photographer",
-  "year": 2012,
-  "title": "3-Day Breast Cancer Walk",
-  "blurb": ""
- },
- {
-  "file": "img_4099.jpg",
-  "kind": "Photographer",
-  "year": 2012,
-  "title": "3-Day Breast Cancer Walk",
-  "blurb": ""
- },
- {
   "file": "img_4140.jpg",
-  "kind": "Photographer",
+  "kind": "Charity",
   "year": 2012,
   "title": "3-Day Breast Cancer Walk",
   "blurb": ""
@@ -834,7 +834,7 @@
  },
  {
   "file": "img_6999.jpg",
-  "kind": "Photographer",
+  "kind": "Charity",
   "year": 2014,
   "title": "3-Day Breast Cancer Walk",
   "blurb": ""
