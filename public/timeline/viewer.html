@@ -28,9 +28,14 @@
   .strip button img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .strip button.active { border-color: var(--teal); }
   .count { position: absolute; right: 60px; top: 14px; font-size: 11px; color: var(--slate); background: rgba(255,255,255,.85); padding: 2px 8px; border-radius: 10px; }
+  .filter { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 6px 14px 0; font-size: 11px; color: var(--slate); }
+  .filter[hidden] { display: none; }
+  .filter .chip { background: var(--white); border: 1px solid #dfe3ea; border-radius: 12px; padding: 2px 10px; color: var(--navy); font-weight: 600; }
+  .filter button { border: 0; background: none; color: var(--teal); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; padding: 0; }
 </style>
 </head>
 <body>
+  <div class="filter" id="filter" hidden><span>Showing</span><span class="chip" id="chip"></span><button id="all" type="button">Show all</button></div>
   <div class="stage">
     <button class="nav" id="prev" aria-label="Previous photo">&#8592;</button>
     <img id="main" alt="">
@@ -45,9 +50,13 @@
   <div class="strip" id="strip"></div>
 <script>
 (function () {
-  var items = [], idx = 0;
-  var base = 'images/';
+  var all = [], items = [], idx = 0, base = 'images/';
   var main = document.getElementById('main'), strip = document.getElementById('strip');
+  var q = new URLSearchParams(location.search);
+  function norm(k) { return String(k || '').toLowerCase().replace(/[^a-z]/g, '').replace(/s$/, ''); }
+  var kinds = (q.get('kind') || '').split(/[,|]/).map(norm).filter(Boolean);
+  var years = (q.get('years') || q.get('year') || '').match(/\d{4}/g) || [];
+  years = years.map(Number);
   function show(i) {
     if (!items.length) return;
     idx = Math.max(0, Math.min(items.length - 1, i));
@@ -65,6 +74,38 @@
       if (n === idx) b.scrollIntoView({ inline: 'center', block: 'nearest' });
     });
   }
+  function build(list, startFile) {
+    items = list; strip.innerHTML = '';
+    items.forEach(function (it, n) {
+      var b = document.createElement('button');
+      b.title = it.title || '';
+      var im = document.createElement('img');
+      im.loading = 'lazy'; im.src = base + it.file; im.alt = '';
+      b.appendChild(im);
+      b.onclick = function () { show(n); };
+      strip.appendChild(b);
+    });
+    var start = 0;
+    if (startFile) items.forEach(function (it, n) { if (it.file === startFile) start = n; });
+    show(start);
+  }
+  function applyFilter() {
+    var f = all.filter(function (it) {
+      return (!kinds.length || kinds.indexOf(norm(it.kind)) >= 0) && (!years.length || years.indexOf(Number(it.year)) >= 0);
+    });
+    var bar = document.getElementById('filter');
+    if ((kinds.length || years.length) && f.length) {
+      var label = [];
+      if (kinds.length) label.push(Array.from(new Set(f.map(function (it) { return it.kind; }))).join(', '));
+      if (years.length) label.push(years.join(', '));
+      document.getElementById('chip').textContent = label.join(' · ') + ' (' + f.length + ')';
+      bar.hidden = false;
+      return f;
+    }
+    bar.hidden = true;
+    return all;
+  }
+  document.getElementById('all').onclick = function () { kinds = []; years = []; build(applyFilter(), null); };
   document.getElementById('prev').onclick = function () { show(idx - 1); };
   document.getElementById('next').onclick = function () { show(idx + 1); };
   document.addEventListener('keydown', function (e) {
@@ -72,20 +113,8 @@
     if (e.key === 'ArrowRight') show(idx + 1);
   });
   fetch('collection.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (data) {
-    items = data;
-    items.forEach(function (it, n) {
-      var b = document.createElement('button');
-      b.title = it.title || '';
-      var im = document.createElement('img');
-      im.src = base + it.file; im.alt = '';
-      b.appendChild(im);
-      b.onclick = function () { show(n); };
-      strip.appendChild(b);
-    });
-    var want = new URLSearchParams(location.search).get('img');
-    var start = 0;
-    if (want) items.forEach(function (it, n) { if (it.file === want) start = n; });
-    show(start);
+    all = data;
+    build(applyFilter(), q.get('img'));
   });
 })();
 </script>
