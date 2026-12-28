@@ -5,6 +5,7 @@
     "tags": ["dbt", "PostgreSQL", "Databricks", "Airflow", "Streamlit", "Python", "Claude Code", "Cowork", "Dimensional Modeling", "Data Quality", "CI/CD", "Cloudflare", "Data Viz"],
     "github": "https://github.com/marc4data/ncaa_football",
     "demo": "https://cfdb.marc4data.com/",
+    "demoLabel": "View Marc's CFDB Website",
     "status": "Live"
   }, 
   {
