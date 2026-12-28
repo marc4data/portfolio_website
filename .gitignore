@@ -6,3 +6,6 @@ dist/
 
 # Python virtual env
 .venv/
+
+# Blog drafts stay on this computer
+src/content/drafts/

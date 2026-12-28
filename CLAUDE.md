@@ -253,8 +253,7 @@ generator. That means:
 ---
 
 ## Out of Scope (defer unless Marc asks)
-- Blog / long-form written content beyond project case studies
-- CMS integration (JSON files are sufficient)
+- CMS integration (JSON and Markdown files are sufficient)
 - Dark mode on website
 - Analytics tracking (Google Analytics, Plausible) — add after site is live
 - Custom domain — Marc to configure after initial deploy

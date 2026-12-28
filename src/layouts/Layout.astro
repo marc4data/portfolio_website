@@ -1,19 +1,33 @@
 ---
 import '../styles/global.css';
+import { getPosts } from '../lib/posts';
 
 interface Props {
   title: string;
   description: string;
+  shareTitle?: string;
+  canonical?: string;
+  /** Site path of the link-preview image. */
+  image?: string;
+  imageAlt?: string;
+  /** Set on blog posts, as YYYY-MM-DD. */
+  publishedOn?: string;
+  noindex?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, shareTitle = title, canonical, image, imageAlt, publishedOn, noindex } = Astro.props;
+const pageUrl = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
+const imageUrl = image && new URL(image, Astro.site).href;
+const hasPosts = (await getPosts()).length > 0;
 
 const navLinks = [
-  { label: 'About',    href: '#about' },
-  { label: 'Timeline', href: '#timeline' },
-  { label: 'Skills',   href: '#skills' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Contact',  href: '#contact' },
+  { label: 'About',    href: '/#about' },
+  { label: 'Timeline', href: '/#timeline' },
+  { label: 'Skills',   href: '/#skills' },
+  { label: 'Projects', href: '/#projects' },
+  // The Blog link appears once there is a published post.
+  ...(hasPosts ? [{ label: 'Blog', href: '/blog/' }] : []),
+  { label: 'Contact',  href: '/#contact' },
 ];
 ---
 
@@ -24,6 +38,24 @@ const navLinks = [
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <link rel="canonical" href={pageUrl} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:site_name" content="Marc Alexander" />
+    <meta property="og:type" content={publishedOn ? 'article' : 'website'} />
+    <meta property="og:title" content={shareTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    {imageUrl && <meta property="og:image" content={imageUrl} />}
+    {imageUrl && <meta property="og:image:width" content="1200" />}
+    {imageUrl && <meta property="og:image:height" content="630" />}
+    {imageUrl && <meta property="og:image:alt" content={imageAlt} />}
+    {publishedOn && <meta property="article:published_time" content={publishedOn} />}
+    <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:site" content="@marc4data" />
+    <meta name="twitter:title" content={shareTitle} />
+    <meta name="twitter:description" content={description} />
+    {imageUrl && <meta name="twitter:image" content={imageUrl} />}
+    {hasPosts && <link rel="alternate" type="application/rss+xml" title="Marc Alexander — Blog" href="/rss.xml" />}
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,7 +67,7 @@ const navLinks = [
     <!-- Nav -->
     <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm">
       <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        <a href="#" class="text-brand-navy font-bold text-lg tracking-tight hover:text-brand-teal transition-colors">
+        <a href="/" class="text-brand-navy font-bold text-lg tracking-tight hover:text-brand-teal transition-colors">
           Marc Alexander
         </a>
         <!-- Desktop nav -->
@@ -63,12 +95,12 @@ const navLinks = [
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
           </svg>
         </a>
-        <!-- Mobile menu icon (hamburger, no JS needed — links scroll) -->
-        <div class="md:hidden flex flex-col gap-1 cursor-pointer" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+        <!-- Mobile menu icon -->
+        <button type="button" aria-label="Menu" aria-controls="mobile-menu" class="md:hidden flex flex-col gap-1 p-2 -m-2" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
           <span class="block w-6 h-0.5 bg-brand-navy"></span>
           <span class="block w-6 h-0.5 bg-brand-navy"></span>
           <span class="block w-6 h-0.5 bg-brand-navy"></span>
-        </div>
+        </button>
       </nav>
       <!-- Mobile menu -->
       <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-6 py-4">

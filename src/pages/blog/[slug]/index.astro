@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../../layouts/Layout.astro';
+import { formatDate, getPosts, isoDate, slugify } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map(post => ({ params: { slug: post.slug }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await post.entry.render();
+
+// Images the body doesn't link are placed here: the first under the summary, the rest after the text.
+const total = post.images.length;
+const unlinked = post.images
+  .map((src, i) => ({ src, file: post.imageFiles[i].replace(/^\.\//, ''), alt: `${post.title}: graphic ${i + 1} of ${total}` }))
+  .filter(({ file }) => !post.entry.body.includes(`](${file}`) && !post.entry.body.includes(`](./${file}`));
+const groups = { lead: unlinked.slice(0, 1), rest: unlinked.slice(1) };
+---
+
+<Layout
+  title={`${post.title} — Marc Alexander`}
+  shareTitle={post.title}
+  description={post.summary}
+  canonical={post.canonical}
+  image={total > 0 ? `${post.url}share.png` : undefined}
+  imageAlt={post.title}
+  publishedOn={isoDate(post.date)}
+  noindex={post.draft}
+>
+  <article class="max-w-3xl mx-auto px-6 py-16 md:py-24">
+    <a href="/blog/" class="text-sm font-semibold text-brand-teal hover:text-brand-navy transition-colors">← All posts</a>
+    {post.draft && <p class="mt-4 bg-amber-100 text-amber-900 text-sm font-semibold px-4 py-2 rounded">Draft: visible only on this computer.</p>}
+
+    <header class="mt-4 mb-8">
+      <h1 class="text-3xl md:text-4xl font-bold leading-tight">{post.title}</h1>
+      <p class="mt-3 text-sm"><time datetime={isoDate(post.date)}>{formatDate(post.date)}</time></p>
+      <p class="mt-5 text-lg leading-relaxed">{post.summary}</p>
+    </header>
+
+    {groups.lead.map(({ src, alt }) => (
+      <a href={src.src} class="block mb-10" aria-label={`Open full size: ${alt}`}>
+        <Image src={src} alt={alt} widths={[480, 768, src.width]} sizes="(min-width: 768px) 720px, 100vw" loading="eager" class="w-full h-auto rounded-lg border border-gray-100" />
+      </a>
+    ))}
+
+    <div class="prose max-w-none">
+      <Content />
+    </div>
+
+    {groups.rest.map(({ src, alt }) => (
+      <a href={src.src} class="block mt-10" aria-label={`Open full size: ${alt}`}>
+        <Image src={src} alt={alt} widths={[480, 768, src.width]} sizes="(min-width: 768px) 720px, 100vw" class="w-full h-auto rounded-lg border border-gray-100" />
+      </a>
+    ))}
+
+    <ul class="flex flex-wrap gap-2 mt-10 pt-6 border-t border-gray-100" aria-label="Tags">
+      {post.tags.map(tag => (
+        <li>
+          <a href={`/blog/tags/${slugify(tag)}/`} class="inline-block bg-brand-light text-brand-slate text-xs font-medium px-2.5 py-1 rounded border border-brand-slate/10 hover:text-brand-teal transition-colors">{tag}</a>
+        </li>
+      ))}
+    </ul>
+  </article>
+</Layout>

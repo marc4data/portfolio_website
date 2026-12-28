@@ -1,0 +1,30 @@
+---
+import { formatDate, isoDate, slugify, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+}
+const { posts } = Astro.props;
+---
+
+<ul class="space-y-6">
+  {posts.map(post => (
+    <li class="bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow p-6 md:p-8">
+      <p class="text-sm text-brand-slate mb-2">
+        <time datetime={isoDate(post.date)}>{formatDate(post.date)}</time>
+        {post.draft && <span class="ml-2 bg-amber-100 text-amber-900 text-xs font-semibold px-2 py-0.5 rounded">Draft</span>}
+      </p>
+      <h2 class="text-xl md:text-2xl font-bold leading-tight mb-3">
+        <a href={post.url} class="hover:text-brand-teal transition-colors">{post.title}</a>
+      </h2>
+      <p class="leading-relaxed mb-4">{post.summary}</p>
+      <ul class="flex flex-wrap gap-2">
+        {post.tags.map(tag => (
+          <li>
+            <a href={`/blog/tags/${slugify(tag)}/`} class="inline-block bg-brand-light text-brand-slate text-xs font-medium px-2.5 py-1 rounded border border-brand-slate/10 hover:text-brand-teal transition-colors">{tag}</a>
+          </li>
+        ))}
+      </ul>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,20 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+---
+
+<Layout
+  title="Blog — Marc Alexander"
+  description="Posts by Marc Alexander on data projects: how they were built and what the data shows."
+  noindex={posts.length === 0}
+>
+  <section class="bg-brand-light py-16 md:py-24 min-h-[60vh]">
+    <div class="max-w-3xl mx-auto px-6">
+      <h1 class="text-3xl md:text-4xl font-bold mb-10">Blog</h1>
+      {posts.length > 0 ? <PostList posts={posts} /> : <p>No posts yet. Check back soon.</p>}
+    </div>
+  </section>
+</Layout>

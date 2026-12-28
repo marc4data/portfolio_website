@@ -1,0 +1,20 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import PostList from '../../../components/PostList.astro';
+import { getPosts, tagsOf } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  return tagsOf(await getPosts()).map(tag => ({ params: { tag: tag.slug }, props: { tag } }));
+}
+const { tag } = Astro.props;
+---
+
+<Layout title={`${tag.label} — Marc Alexander's blog`} description={`Blog posts by Marc Alexander tagged ${tag.label}.`}>
+  <section class="bg-brand-light py-16 md:py-24 min-h-[60vh]">
+    <div class="max-w-3xl mx-auto px-6">
+      <a href="/blog/" class="text-sm font-semibold text-brand-teal hover:text-brand-navy transition-colors">← All posts</a>
+      <h1 class="text-3xl md:text-4xl font-bold mt-4 mb-10">Posts tagged “{tag.label}”</h1>
+      <PostList posts={tag.posts} />
+    </div>
+  </section>
+</Layout>
